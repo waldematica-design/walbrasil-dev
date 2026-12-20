@@ -13,9 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-const TECERALE_URL = "https://tecerale.com.br";
-const TECERALE_WHATSAPP_URL =
-  "https://wa.me/5517996535988?text=Ol%C3%A1%21%20Vim%20pelo%20portf%C3%B3lio%20walbrasil.dev%20e%20gostaria%20de%20conhecer%20a%20TEC%C3%89RALE.";
 const WAL_DIRECT_WHATSAPP_NUMBER = "5517996802980";
 const WAL_DIRECT_WHATSAPP_URL =
   "https://wa.me/5517996802980?text=Ol%C3%A1%2C%20Wal.%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20falar%20diretamente%20com%20voc%C3%AA.";
@@ -120,18 +117,6 @@ const projects = [
     imageAlt: "Dashboard real da plataforma Waldemática IA",
   },
   {
-    eyebrow: "AGÊNCIA + IA + AUTOMAÇÕES",
-    title: "TECÉRALE",
-    description:
-      "Agência de tecnologia AI-first com site institucional, agentes de IA, automações, integrações e soluções digitais sob medida para empresas e profissionais.",
-    stack: ["Next.js", "TypeScript", "Agentes de IA", "Automação"],
-    href: TECERALE_URL,
-    accent: "from-cyan-400/20 via-blue-500/10 to-indigo-500/5",
-    type: "Projeto real",
-    image: "/branding/wal-brasil-logo.png",
-    imageAlt: "TECÉRALE — agentes de IA, automações e desenvolvimento web",
-  },
-  {
     eyebrow: "NEXT.JS + VENDAS",
     title: "Waldemática",
     description:
@@ -165,17 +150,6 @@ const projects = [
     type: "Projeto real",
     image: "/projetos/recentes/enuncia.webp",
     imageAlt: "Capa gráfica do projeto Enuncia Waldemática",
-  },
-  {
-    eyebrow: "NEXT.JS + CONTEÚDO + IA",
-    title: "Blog TECÉRALE",
-    description: "Portal editorial sobre inteligência artificial, com artigos, notícias, ferramentas, busca, autenticação, comentários e gestão de conteúdo.",
-    stack: ["Next.js", "Supabase", "SEO", "Conteúdo"],
-    href: "https://blog.tecerale.com.br",
-    accent: "from-emerald-300/15 via-cyan-400/10 to-transparent",
-    type: "Projeto real",
-    image: "/projetos/recentes/blog-tecerale.webp",
-    imageAlt: "Capa gráfica do projeto Blog TECÉRALE",
   },
   {
     eyebrow: "FINANÇAS + CALCULADORAS",
@@ -244,30 +218,6 @@ const projects = [
     type: "Projeto demonstrativo",
     image: "/demos/clinica-silva/recepcao.jpg",
     imageAlt: "Recepção da Clínica Silva em projeto demonstrativo",
-  },
-  {
-    eyebrow: "ATENDIMENTO + AGENDAMENTO + IA",
-    title: "Clínica Aurora",
-    description:
-      "Demonstração de clínica de dermatologia e estética com agente de IA para atendimento, consulta de horários, agendamento, remarcação e cancelamento pelo site e WhatsApp.",
-    stack: ["Next.js", "IA", "WhatsApp", "Agendamento"],
-    href: "https://tecerale.com.br/agentes/atendimento-agendamento",
-    accent: "from-cyan-300/15 via-blue-400/10 to-transparent",
-    type: "Projeto demonstrativo",
-    image: "/branding/wal-brasil-logo.png",
-    imageAlt: "Clínica Aurora — atendimento e agendamento com inteligência artificial",
-  },
-  {
-    eyebrow: "VENDAS + IA",
-    title: "Patas & Estilo",
-    description:
-      "Loja pet demonstrativa com agente de vendas que entende o que o cliente procura, recomenda produtos, responde dúvidas e conduz a conversa até a compra.",
-    stack: ["Next.js", "IA", "Vendas", "WhatsApp"],
-    href: "https://tecerale.com.br/agentes/vendas",
-    accent: "from-amber-300/15 via-emerald-400/10 to-transparent",
-    type: "Projeto demonstrativo",
-    image: "/branding/wal-brasil-logo.png",
-    imageAlt: "Patas & Estilo — demonstração de vendas com inteligência artificial",
   },
 ];
 
@@ -379,16 +329,6 @@ export default function Home() {
             </nav>
 
             <div className="flex items-center gap-3">
-              <TrackedLink
-                href={TECERALE_URL}
-                eventName="tecerale_click"
-                ctaLocation="header_tecerale"
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs font-semibold tracking-wide text-emerald-300 transition hover:text-white sm:text-sm"
-              >
-                TECÉRALE ↗
-              </TrackedLink>
               <QuoteTrigger
                 className="hidden rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#07111f] transition hover:bg-blue-50 sm:inline-flex"
               >
@@ -409,7 +349,7 @@ export default function Home() {
             </div>
 
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-emerald-300">
-              Wal Brasil · Fundador e Desenvolvedor da TECÉRALE
+              Wal Brasil · Desenvolvedor Web
             </p>
 
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
@@ -765,100 +705,6 @@ export default function Home() {
                   <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:28px_28px]" />
 
                   <div className="absolute inset-4 overflow-hidden rounded-2xl border border-white/10 bg-[#091625]">
-                    {project.title === "TECÉRALE" ? (
-                      <div className="absolute inset-0 overflow-hidden bg-[#061425]">
-                        <div className="absolute -left-10 -top-12 h-44 w-44 rounded-full bg-emerald-500/25 blur-3xl" />
-                        <div className="absolute -bottom-16 right-0 h-52 w-52 rounded-full bg-cyan-400/20 blur-3xl" />
-                        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(56,189,248,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(56,189,248,.16)_1px,transparent_1px)] [background-size:32px_32px]" />
-
-                        <div className="absolute inset-x-6 bottom-6 top-16 flex items-center justify-between gap-6">
-                          <div className="max-w-[58%]">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
-                              Tecnologia AI-first
-                            </p>
-                            <p className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
-                              TECÉRALE
-                            </p>
-                            <p className="mt-2 text-xs leading-5 text-slate-300">
-                              Agentes de IA, automações e soluções digitais para negócios.
-                            </p>
-                          </div>
-
-                          <div className="grid w-[38%] grid-cols-2 gap-2">
-                            {["Agentes IA", "WhatsApp", "Automação", "Web"].map((item) => (
-                              <div
-                                key={item}
-                                className="flex min-h-14 items-center justify-center rounded-xl border border-cyan-300/15 bg-white/[0.055] px-2 text-center text-[10px] font-semibold text-cyan-100 backdrop-blur"
-                              >
-                                {item}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ) : project.title === "Clínica Aurora" ? (
-                      <div className="absolute inset-0 overflow-hidden bg-[#071827]">
-                        <div className="absolute -left-12 -top-16 h-52 w-52 rounded-full bg-cyan-400/20 blur-3xl" />
-                        <div className="absolute -bottom-20 right-0 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" />
-                        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(103,232,249,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(103,232,249,.14)_1px,transparent_1px)] [background-size:32px_32px]" />
-
-                        <div className="absolute inset-x-6 bottom-6 top-16 flex items-center justify-between gap-6">
-                          <div className="max-w-[58%]">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
-                              Atendimento inteligente
-                            </p>
-                            <p className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                              CLÍNICA AURORA
-                            </p>
-                            <p className="mt-2 text-xs leading-5 text-slate-300">
-                              IA para atendimento e agendamento no site e WhatsApp.
-                            </p>
-                          </div>
-
-                          <div className="grid w-[38%] grid-cols-2 gap-2">
-                            {["Assistente IA", "Agenda", "WhatsApp", "Handoff"].map((item) => (
-                              <div
-                                key={item}
-                                className="flex min-h-14 items-center justify-center rounded-xl border border-cyan-300/15 bg-white/[0.055] px-2 text-center text-[10px] font-semibold text-cyan-100 backdrop-blur"
-                              >
-                                {item}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ) : project.title === "Patas & Estilo" ? (
-                      <div className="absolute inset-0 overflow-hidden bg-[#15130d]">
-                        <div className="absolute -left-12 -top-16 h-52 w-52 rounded-full bg-amber-400/20 blur-3xl" />
-                        <div className="absolute -bottom-20 right-0 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
-                        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(253,230,138,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(253,230,138,.12)_1px,transparent_1px)] [background-size:32px_32px]" />
-
-                        <div className="absolute inset-x-6 bottom-6 top-16 flex items-center justify-between gap-6">
-                          <div className="max-w-[58%]">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-300">
-                              Vendas com IA
-                            </p>
-                            <p className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                              PATAS & ESTILO
-                            </p>
-                            <p className="mt-2 text-xs leading-5 text-slate-300">
-                              Recomendação de produtos e atendimento comercial inteligente.
-                            </p>
-                          </div>
-
-                          <div className="grid w-[38%] grid-cols-2 gap-2">
-                            {["Recomenda", "Compara", "Dúvidas", "Compra"].map((item) => (
-                              <div
-                                key={item}
-                                className="flex min-h-14 items-center justify-center rounded-xl border border-amber-300/15 bg-white/[0.055] px-2 text-center text-[10px] font-semibold text-amber-100 backdrop-blur"
-                              >
-                                {item}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
                       <Image
                         src={project.image}
                         alt={project.imageAlt}
@@ -872,7 +718,6 @@ export default function Home() {
                               : "object-cover object-top"
                         }`}
                       />
-                    )}
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07111f]/85 via-transparent to-[#07111f]/10" />
 
@@ -920,57 +765,6 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-white/[0.02]">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-            <div className="relative overflow-hidden rounded-3xl border border-emerald-300/20 bg-gradient-to-br from-blue-500/10 via-white/[0.035] to-cyan-400/5 p-7 sm:p-10">
-              <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl" />
-              <div className="relative max-w-4xl" data-reveal>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">
-                  Agência / TECÉRALE
-                </p>
-                <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
-                  Projetos técnicos que também viram soluções comerciais.
-                </h2>
-                <p className="mt-5 max-w-3xl leading-7 text-slate-300">
-                  Wal Brasil é Fundador e Desenvolvedor da TECÉRALE,
-                  agência de tecnologia AI-first focada em agentes de IA,
-                  automações, desenvolvimento web e sistemas sob medida.
-                </p>
-                <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-                  O walbrasil.dev reúne o portfólio técnico. A TECÉRALE é onde
-                  essas competências se transformam em soluções para empresas e
-                  profissionais.
-                </p>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <TrackedLink
-                    href={TECERALE_URL}
-                    eventName="tecerale_click"
-                    ctaLocation="agency_tecerale"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 font-semibold text-white transition hover:bg-emerald-400"
-                  >
-                    Conhecer a TECÉRALE
-                    <ExternalIcon />
-                  </TrackedLink>
-                  <TrackedLink
-                    href={TECERALE_WHATSAPP_URL}
-                    eventName="whatsapp_click"
-                    ctaLocation="agency_tecerale"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-6 py-3.5 font-semibold text-emerald-200 transition hover:bg-emerald-400/15 hover:text-white"
-                  >
-                    Testar o agente no WhatsApp
-                    <ExternalIcon />
-                  </TrackedLink>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1050,9 +844,7 @@ export default function Home() {
                 Tem um projeto em mente?
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-                Fale diretamente comigo pelo WhatsApp ou por e-mail. Se o projeto
-                envolver agentes de IA e automações comerciais, a TECÉRALE também
-                faz parte do ecossistema.
+                Fale diretamente comigo pelo WhatsApp ou por e-mail para conversar sobre seu projeto.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -1081,18 +873,6 @@ export default function Home() {
                 >
                   Enviar e-mail
                 </a>
-
-                <TrackedLink
-                  href={TECERALE_URL}
-                  eventName="tecerale_click"
-                  ctaLocation="contact_tecerale"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 font-semibold transition hover:bg-white/10"
-                >
-                  Conhecer a TECÉRALE
-                  <ExternalIcon />
-                </TrackedLink>
               </div>
 
               <div className="mt-6 flex flex-col gap-2 text-sm text-slate-400 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -1113,8 +893,6 @@ export default function Home() {
                 >
                   {WAL_EMAIL}
                 </a>
-                <span className="hidden text-slate-600 sm:inline">•</span>
-                <span>Agente comercial TECÉRALE: (17) 99653-5988</span>
               </div>
             </div>
           </div>

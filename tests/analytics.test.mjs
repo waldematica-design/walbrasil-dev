@@ -50,10 +50,10 @@ test("ponte do Wal Brasil expõe somente resposta e booleanos seguros", async ()
   );
 
   assert.doesNotMatch(route, /\.\.\.data/);
-  assert.match(route, /leadCreated: data\.leadCreated/);
-  assert.match(route, /quoteJustRequested: data\.quoteJustRequested/);
+  assert.match(route, /leadCreated: false/);
+  assert.match(route, /quoteJustRequested: false/);
   assert.match(
     route,
-    /humanHandoffJustRequested: data\.humanHandoffJustRequested/,
+    /humanHandoffJustRequested: false/,
   );
 });

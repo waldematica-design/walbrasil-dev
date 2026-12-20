@@ -23,7 +23,7 @@ const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Olá! 👋 Sou o agente de IA do @walbrasil.dev. Posso conversar sobre o portfólio e ajudar a planejar sites, sistemas, automações e soluções com inteligência artificial. Para novos projetos, a TECÉRALE transforma esse conhecimento técnico em uma solução comercial. O que você gostaria de criar?",
+    "Olá! 👋 Sou o agente de IA do @walbrasil.dev. Posso conversar sobre o portfólio e ajudar a planejar sites, sistemas, automações e soluções com inteligência artificial. O que você gostaria de criar?",
 };
 
 const UUID_PATTERN =
@@ -152,17 +152,7 @@ export default function AiChatWidget() {
       if (url.hostname === "wa.me") {
         trackEvent("whatsapp_click", {
           ...parameters,
-          cta_location:
-            url.pathname === "/5519982704544"
-              ? "agent_reply_direct_wal"
-              : "agent_reply_tecerale",
-        });
-      } else if (
-        url.hostname === "tecerale.com.br"
-      ) {
-        trackEvent("tecerale_click", {
-          ...parameters,
-          cta_location: "agent_reply",
+          cta_location: "agent_reply_whatsapp",
         });
       }
     } catch {

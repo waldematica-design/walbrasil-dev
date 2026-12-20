@@ -30,11 +30,6 @@ const personJsonLd = {
   name: "Wal Brasil",
   url: "https://walbrasil.dev",
   jobTitle: "Desenvolvedor Web",
-  worksFor: {
-    "@type": "Organization",
-    name: "TECÉRALE",
-    url: "https://tecerale.com.br",
-  },
 };
 
 function serializeJsonLd(value: object) {

@@ -5,7 +5,6 @@ export const ANALYTICS_EVENT_NAMES = [
   "lead_created",
   "quote_requested",
   "human_handoff_requested",
-  "tecerale_click",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];
