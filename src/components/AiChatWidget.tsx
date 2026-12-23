@@ -76,6 +76,9 @@ export default function AiChatWidget() {
   const agentStartedTrackedRef =
     useRef(false);
 
+  const trackedOutcomesRef =
+    useRef(new Set<string>());
+
   function trackAgentStartedOnce(
     conversationKey: string
   ) {
@@ -112,27 +115,81 @@ export default function AiChatWidget() {
     });
   }
 
-  function trackCommercialOutcomes(
-    data: Record<string, unknown>
+  /*
+   * Cada evento comercial conta uma única vez por conversa,
+   * mesmo que o estágio do lead oscile.
+   */
+  function trackOutcomeOnce(
+    eventName:
+      | "lead_created"
+      | "quote_requested"
+      | "human_handoff_requested",
+    conversationKey: string,
+    ctaLocation?: string
   ) {
-    const parameters = {
+    const storageKey =
+      `walbrasil-${eventName}-v1:${conversationKey}`;
+
+    if (
+      trackedOutcomesRef.current.has(
+        storageKey
+      )
+    ) {
+      return;
+    }
+
+    trackedOutcomesRef.current.add(
+      storageKey
+    );
+
+    try {
+      if (
+        window.localStorage.getItem(
+          storageKey
+        )
+      ) {
+        return;
+      }
+
+      window.localStorage.setItem(
+        storageKey,
+        "1"
+      );
+    } catch {
+      // The in-memory guard still works when storage is blocked.
+    }
+
+    trackEvent(eventName, {
       source_site: "walbrasil.dev",
       page_path: window.location.pathname,
-    } as const;
+      cta_location: ctaLocation,
+    });
+  }
 
+  function trackCommercialOutcomes(
+    data: Record<string, unknown>,
+    conversationKey: string
+  ) {
     if (data.leadCreated === true) {
-      trackEvent("lead_created", parameters);
+      trackOutcomeOnce(
+        "lead_created",
+        conversationKey
+      );
     }
     if (data.quoteJustRequested === true) {
-      trackEvent("quote_requested", parameters);
+      trackOutcomeOnce(
+        "quote_requested",
+        conversationKey,
+        "agent_chat"
+      );
     }
     if (
       data.humanHandoffJustRequested ===
       true
     ) {
-      trackEvent(
+      trackOutcomeOnce(
         "human_handoff_requested",
-        parameters
+        conversationKey
       );
     }
   }
@@ -352,7 +409,10 @@ export default function AiChatWidget() {
         );
       }
 
-      trackCommercialOutcomes(result);
+      trackCommercialOutcomes(
+        result,
+        conversationKey
+      );
 
       const assistantMessage: ChatMessage =
         {

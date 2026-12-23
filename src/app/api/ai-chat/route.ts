@@ -80,6 +80,9 @@ async function callLegacyAgent(message: string, visitorToken?: string) {
     reply?: unknown;
     visitorToken?: unknown;
     memoriesUpdated?: unknown;
+    leadCreated?: unknown;
+    quoteJustRequested?: unknown;
+    humanHandoffJustRequested?: unknown;
   };
 }
 
@@ -149,9 +152,9 @@ export async function POST(request: NextRequest) {
         typeof data.visitorToken === "string" ? data.visitorToken : conversationKey,
       memoriesUpdated:
         typeof data.memoriesUpdated === "number" ? data.memoriesUpdated : 0,
-      leadCreated: false,
-      quoteJustRequested: false,
-      humanHandoffJustRequested: false,
+      leadCreated: data.leadCreated === true,
+      quoteJustRequested: data.quoteJustRequested === true,
+      humanHandoffJustRequested: data.humanHandoffJustRequested === true,
     });
   } catch {
     console.error("AI chat bridge request failed.");

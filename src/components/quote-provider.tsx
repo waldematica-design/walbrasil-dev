@@ -11,6 +11,8 @@ import {
   useState,
 } from "react";
 
+import { trackEvent } from "@/lib/analytics";
+
 type QuoteContextValue = {
   openQuote: (projectType?: string) => void;
 };
@@ -133,6 +135,15 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
 
       if (!response.ok || !result.ok) {
         throw new Error(result.error || "Não foi possível enviar sua solicitação.");
+      }
+
+      // Com o honeypot preenchido, a API responde ok sem enviar o e-mail.
+      if (!form.website.trim()) {
+        trackEvent("quote_requested", {
+          source_site: "walbrasil.dev",
+          page_path: window.location.pathname,
+          cta_location: "quote_form",
+        });
       }
 
       setStatus("success");

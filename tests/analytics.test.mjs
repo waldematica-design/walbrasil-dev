@@ -50,10 +50,38 @@ test("ponte do Wal Brasil expõe somente resposta e booleanos seguros", async ()
   );
 
   assert.doesNotMatch(route, /\.\.\.data/);
-  assert.match(route, /leadCreated: false/);
-  assert.match(route, /quoteJustRequested: false/);
+  assert.match(route, /leadCreated: data\.leadCreated === true/);
   assert.match(
     route,
-    /humanHandoffJustRequested: false/,
+    /quoteJustRequested: data\.quoteJustRequested === true/,
   );
+  assert.match(
+    route,
+    /humanHandoffJustRequested: data\.humanHandoffJustRequested === true/,
+  );
+});
+
+test("quote_requested diferencia chat e formulário por cta_location", () => {
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: {},
+    writable: true,
+  });
+
+  try {
+    for (const ctaLocation of ["agent_chat", "quote_form"]) {
+      trackEvent("quote_requested", {
+        source_site: "walbrasil.dev",
+        page_path: "/",
+        cta_location: ctaLocation,
+      });
+    }
+
+    assert.deepEqual(
+      globalThis.window.dataLayer.map((item) => item.cta_location),
+      ["agent_chat", "quote_form"],
+    );
+  } finally {
+    delete globalThis.window;
+  }
 });
